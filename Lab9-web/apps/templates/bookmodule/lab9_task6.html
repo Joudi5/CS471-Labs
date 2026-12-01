@@ -1,0 +1,23 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Lab 9 - Task 6 {% endblock title %}
+
+{% block content %}
+
+<h2>Lab 9 - Task 6</h2>
+
+<table border="1">
+    <tr>
+        <th>Publisher</th>
+        <th>Matching Books</th>
+    </tr>
+
+    {% for publisher in publishers %}
+    <tr>
+        <td>{{ publisher.name }}</td>
+        <td>{{ publisher.matching_books }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock content %}

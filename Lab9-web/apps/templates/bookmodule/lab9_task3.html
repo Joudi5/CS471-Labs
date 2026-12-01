@@ -1,0 +1,25 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Lab 9 - Task 3 {% endblock title %}
+
+{% block content %}
+
+<h2>Lab 9 - Task 3</h2>
+
+<table border="1">
+    <tr>
+        <th>Publisher</th>
+        <th>Oldest Book</th>
+        <th>Publication Date</th>
+    </tr>
+
+    {% for item in results %}
+    <tr>
+        <td>{{ item.publisher.name }}</td>
+        <td>{{ item.oldest_book.title }}</td>
+        <td>{{ item.oldest_book.pubdate|date:"Y-m-d" }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock content %}

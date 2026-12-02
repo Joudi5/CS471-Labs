@@ -1,0 +1,33 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Profiles List {% endblock title %}
+
+{% block content %}
+
+<h2>Profiles List</h2>
+
+<a href="{% url 'books:profile_add' %}">Add New Profile</a>
+
+<br><br>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Image</th>
+    </tr>
+
+    {% for profile in profiles %}
+    <tr>
+        <td>{{ profile.id }}</td>
+        <td>{{ profile.name }}</td>
+        <td>
+            {% if profile.image %}
+                <img src="{{ profile.image.url }}" width="150">
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock content %}

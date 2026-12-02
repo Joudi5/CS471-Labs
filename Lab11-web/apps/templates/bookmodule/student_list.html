@@ -1,0 +1,37 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Students List {% endblock title %}
+
+{% block content %}
+
+<h2>Students List</h2>
+
+<a href="{% url 'books:student_add' %}">Add New Student</a>
+
+<br><br>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Address</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.age }}</td>
+        <td>{{ student.address.city }}</td>
+        <td>
+            <a href="{% url 'books:student_edit' student.id %}">Edit</a>
+            |
+            <a href="{% url 'books:student_delete' student.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock content %}

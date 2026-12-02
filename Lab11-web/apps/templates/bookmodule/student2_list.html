@@ -1,0 +1,44 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Students 2 List {% endblock title %}
+
+{% block content %}
+
+<h2>Students List - Many to Many</h2>
+
+<a href="{% url 'books:student2_add' %}">Add New Student</a>
+
+<br><br>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Addresses</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.age }}</td>
+
+        <td>
+            {% for address in student.addresses.all %}
+                {{ address.city }}
+                {% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </td>
+
+        <td>
+            <a href="{% url 'books:student2_edit' student.id %}">Edit</a>
+            |
+            <a href="{% url 'books:student2_delete' student.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock content %}
